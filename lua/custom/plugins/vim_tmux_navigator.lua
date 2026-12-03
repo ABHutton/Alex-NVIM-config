@@ -13,6 +13,27 @@ return {
         return
       end
 
+      -- Inside Rex (and not inside tmux): move between nvim splits, and at the
+      -- edge hand off to Rex with `rex focus <dir>`. Pairs with the ctrl+h/j/k/l
+      -- bindings in ~/.config/rex/init.lua, which pass these keys through to nvim.
+      if vim.env.REX_BLOCK and not vim.env.TMUX then
+        local function nav(wincmd, dir)
+          return function()
+            local win = vim.api.nvim_get_current_win()
+            vim.cmd('wincmd ' .. wincmd)
+            if vim.api.nvim_get_current_win() == win then
+              vim.system { 'rex', 'focus', dir }
+            end
+          end
+        end
+        local map = vim.keymap.set
+        map('n', '<C-h>', nav('h', 'left'), { silent = true, desc = 'Focus left (nvim split or Rex pane)' })
+        map('n', '<C-j>', nav('j', 'down'), { silent = true, desc = 'Focus down (nvim split or Rex pane)' })
+        map('n', '<C-k>', nav('k', 'up'), { silent = true, desc = 'Focus up (nvim split or Rex pane)' })
+        map('n', '<C-l>', nav('l', 'right'), { silent = true, desc = 'Focus right (nvim split or Rex pane)' })
+        return
+      end
+
       local matches = vim.fn.glob(
         vim.fn.expand '~/.config/herdr/plugins/github/vim-herdr-navigation-*/editor/nvim.lua',
         false,
