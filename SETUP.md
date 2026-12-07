@@ -40,6 +40,15 @@ sudo pacman -S --needed neovim git base-devel ripgrep fd unzip curl tar tree-sit
 
 `base-devel` provides `make` and `gcc`. On Arch the `fd` package and binary are both `fd`.
 
+### macOS (Homebrew) example
+
+```sh
+xcode-select --install   # git, make, C compiler (clang), curl, tar, unzip
+brew install neovim ripgrep fd tree-sitter-cli
+```
+
+Use the `tree-sitter-cli` formula; the `tree-sitter` formula is only the library. Note that Claude Code shells define an `rg` function backed by its bundled ripgrep, so `rg` can appear to work in a terminal while Neovim still fails with "Failed to spawn rg". Check with `whence -p rg` (zsh) or `command -v rg` in a plain shell.
+
 ### Omarchy
 
 Omarchy already installs every core dependency: `git`, `base-devel`, `ripgrep`, `fd`, `unzip`, `tree-sitter-cli`, `curl`, `tar`, and Neovim (pulled in by `omarchy-nvim`). It also installs several optional ones: `wl-clipboard`, a Nerd Font (`ttf-jetbrains-mono-nerd-basic`), `lazygit`, `ruby`, `tmux`, and `postgresql-libs`, which provides `psql`. The only optional dependencies left are `gh` (Atlas) and a JDK (Java).
